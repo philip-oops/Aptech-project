@@ -1,0 +1,326 @@
+[
+  {
+    "id": 1,
+    "name": "Golden Gate Bridge",
+    "location": "San Francisco, USA",
+    "type": "Suspension",
+    "category": "Iconic",
+    "description": "An internationally recognized landmark spanning the Golden Gate strait, famous for its International Orange color and art deco design.",
+    "image": "/images/golden%20gate%20bridge.jpg"
+  },
+  {
+    "id": 2,
+    "name": "Brooklyn Bridge",
+    "location": "New York, USA",
+    "type": "Hybrid Cable-stayed/Suspension",
+    "category": "Iconic",
+    "description": "Connecting Manhattan and Brooklyn, this historic landmark features massive stone arches and steel-wire suspension cables.",
+    "image": "/images/Brooklyn%20Bridge.jpg"
+  },
+  {
+    "id": 3,
+    "name": "Sydney Harbour Bridge",
+    "location": "Sydney, Australia",
+    "type": "Through Arch",
+    "category": "Iconic",
+    "description": "Nicknamed 'The Coathanger', this steel arch bridge carries rail, vehicular, and pedestrian traffic across Sydney Harbour.",
+    "image": "/images/Sydney%20Harbour%20Bridge.jpg"
+  },
+  {
+    "id": 4,
+    "name": "Tower Bridge",
+    "location": "London, UK",
+    "type": "Bascule & Suspension",
+    "category": "Iconic",
+    "description": "An iconic Victorian-era bascule and suspension bridge crossing the River Thames with high-level walkways and twin towers.",
+    "image": "/images/tower%20bridge.jpg"
+  },
+  {
+    "id": 5,
+    "name": "Pont du Gard",
+    "location": "Vers-Pont-du-Gard, France",
+    "type": "Aqueduct Arch",
+    "category": "Iconic",
+    "description": "An ancient Roman aqueduct bridge built in the first century AD, constructed with multi-tiered stone archways.",
+    "image": "/images/Pont%20du%20Gard.jpg"
+  },
+  {
+    "id": 6,
+    "name": "Rialto Bridge",
+    "location": "Venice, Italy",
+    "type": "Stone Arch",
+    "category": "Iconic",
+    "description": "The oldest of the four bridges spanning Venice's Grand Canal, built with stone ledges housing micro shops.",
+    "image": "/images/Rialto%20Bridge.jpg"
+  },
+  {
+    "id": 7,
+    "name": "Millau Viaduct",
+    "location": "Tarn Valley, France",
+    "type": "Cable-stayed",
+    "category": "Cable-stayed",
+    "description": "The tallest bridge in the world with a structural height of 343 meters soaring above the clouds across the Tarn river gorge.",
+    "image": "/images/Millau%20Viaduct.jpg"
+  },
+  {
+    "id": 8,
+    "name": "Russky Bridge",
+    "location": "Vladivostok, Russia",
+    "type": "Cable-stayed",
+    "category": "Cable-stayed",
+    "description": "Features the world's longest cable-stayed bridge span anchored by central pylons over the Eastern Bosphorus strait.",
+    "image": "/images/Russky%20Bridge.jpg"
+  },
+  {
+    "id": 9,
+    "name": "Sutong Yangtze River Bridge",
+    "location": "Jiangsu, China",
+    "type": "Cable-stayed",
+    "category": "Cable-stayed",
+    "description": "A major cable-stayed bridge spanning the Yangtze River, key to connecting major industrial centers.",
+    "image": "/images/Sutong%20Yangtze%20River%20Bridge.jpg"
+  },
+  {
+    "id": 10,
+    "name": "Incheon Bridge",
+    "location": "Incheon, South Korea",
+    "type": "Cable-stayed",
+    "category": "Cable-stayed",
+    "description": "A massive sea-crossing bridge connecting Incheon International Airport to Songdo International Business District.",
+    "image": "/images/Incheon%20Bridge.jpg"
+  },
+  {
+    "id": 11,
+    "name": "Öresund Bridge",
+    "location": "Denmark & Sweden",
+    "type": "Cable-stayed",
+    "category": "Cable-stayed",
+    "description": "A combined railway and motorway cable-stayed bridge spanning the Öresund Strait between Malmö and Copenhagen.",
+    "image": "/images/%C3%96resund%20Bridge.jpg"
+  },
+  {
+    "id": 12,
+    "name": "Octávio Frias de Oliveira Bridge",
+    "location": "São Paulo, Brazil",
+    "type": "Cable-stayed",
+    "category": "Cable-stayed",
+    "description": "Famous for its unique X-shaped central tower structure supporting two crossing curved roadways.",
+    "image": "/images/Oct%C3%A1vio%20Frias%20de%20Oliveira%20Bridg.jpg"
+  },
+  {
+    "id": 13,
+    "name": "Akashi Kaikyō Bridge",
+    "location": "Kobe, Japan",
+    "type": "Suspension",
+    "category": "Suspension",
+    "description": "Engineered with massive dual main cables to withstand severe typhoon winds and major seismic earthquakes.",
+    "image": "/images/Akashi%20Kaikyo%20Bridge.jpg"
+  },
+  {
+    "id": 14,
+    "name": "1915 Çanakkale Bridge",
+    "location": "Çanakkale, Turkey",
+    "type": "Suspension",
+    "category": "Suspension",
+    "description": "Holds the record for the world's longest main span suspension bridge crossing the Dardanelles strait.",
+    "image": "/images/Bosphorus%20Bridge.jpg"
+  },
+  {
+    "id": 15,
+    "name": "Humber Bridge",
+    "location": "Hull, United Kingdom",
+    "type": "Suspension",
+    "category": "Suspension",
+    "description": "A single-span suspension bridge crossing the Humber estuary, previously holding world length records for decades.",
+    "image": "/images/Clifton%20Suspension%20Bridge.jpg"
+  },
+  {
+    "id": 16,
+    "name": "Mackinac Bridge",
+    "location": "Michigan, USA",
+    "type": "Suspension",
+    "category": "Suspension",
+    "description": "Spans the Straits of Mackinac to connect Michigan's Upper and Lower Peninsulas across Great Lakes waters.",
+    "image": "/images/Mackinac%20Bridge.jpg"
+  },
+  {
+    "id": 17,
+    "name": "Storebælt Bridge",
+    "location": "Funen / Zealand, Denmark",
+    "type": "Suspension",
+    "category": "Suspension",
+    "description": "Crucial European transport link spanning the Great Belt strait with a massive central suspension structure.",
+    "image": "/images/Storeb%C3%A6lt%20Bridge.jpg"
+  },
+  {
+    "id": 18,
+    "name": "Tsing Ma Bridge",
+    "location": "Hong Kong",
+    "type": "Suspension",
+    "category": "Suspension",
+    "description": "The world's largest suspension bridge carrying both double-deck road lanes and heavy railway transit tracks.",
+    "image": "/images/Manhattan%20Bridge.jpg"
+  },
+  {
+    "id": 19,
+    "name": "Heliconia Footbridge",
+    "location": "Singapore",
+    "type": "Pedestrian Helix",
+    "category": "Pedestrian",
+    "description": "Inspired by DNA double-helix geometry, featuring curved glass shade structures and LED footpaths.",
+    "image": "/images/Helix%20Bridge.jpg"
+  },
+  {
+    "id": 20,
+    "name": "Charles Kuonen Bridge",
+    "location": "Randa, Switzerland",
+    "type": "Pedestrian Suspension",
+    "category": "Pedestrian",
+    "description": "High-altitude alpine footbridge suspended 85 meters above the Grabengufer ravine along the Matterhorn valley path.",
+    "image": "/images/Charles%20Kuonen%20Bridge.jpg"
+  },
+  {
+    "id": 21,
+    "name": "Webb Bridge",
+    "location": "Melbourne, Australia",
+    "type": "Pedestrian Tube",
+    "category": "Pedestrian",
+    "description": "Designed using woven eel-trap artwork concepts to create a sheltered pedestrian pipe bridge across the Yarra River.",
+    "image": "/images/Webb%20bridge.jpg"
+  },
+  {
+    "id": 22,
+    "name": "High Trestle Trail Bridge",
+    "location": "Iowa, USA",
+    "type": "Pedestrian Rail-trail",
+    "category": "Pedestrian",
+    "description": "Features a series of illuminated LED blue steel frames that twist around the walkway over the Des Moines river valley.",
+    "image": "/images/High%20Trestle%20Trail%20Bridge.jpg"
+  },
+  {
+    "id": 23,
+    "name": "Capilano Suspension Bridge",
+    "location": "Vancouver, Canada",
+    "type": "Pedestrian Cable",
+    "category": "Pedestrian",
+    "description": "Simple footbridge spanning across the Capilano River surrounded by Pacific Northwest evergreen rainforest canopy.",
+    "image": "/images/Capilano%20Suspension%20Bridge.jpg"
+  },
+  {
+    "id": 24,
+    "name": "Peace Bridge",
+    "location": "Calgary, Canada",
+    "type": "Pedestrian Tubular Arch",
+    "category": "Pedestrian",
+    "description": "A distinct helical red tubular structure designed by Santiago Calatrava for pedestrian and cycle commuting.",
+    "image": "/images/Peace%20Bridge.jpg"
+  },
+  {
+    "id": 25,
+    "name": "Stari Most",
+    "location": "Mostar, Bosnia",
+    "type": "Stone Arch",
+    "category": "Historic",
+    "description": "Reconstructed 16th-century Ottoman bridge crossing the Neretva river, iconic for traditional local diving competitions.",
+    "image": "/images/Bastei%20Bridge.jpg"
+  },
+  {
+    "id": 26,
+    "name": "Iron Bridge",
+    "location": "Shropshire, UK",
+    "type": "Cast Iron Arch",
+    "category": "Historic",
+    "description": "Opened in 1781, it is the first major bridge in the world to be constructed entirely out of cast iron structural members.",
+    "image": "/images/Forth%20Bridge.jpg"
+  },
+  {
+    "id": 27,
+    "name": "Charles Bridge",
+    "location": "Prague, Czech Republic",
+    "type": "Gothic Arch",
+    "category": "Historic",
+    "description": "A historic Gothic stone arch bridge constructed under King Charles IV, lined with 30 Baroque saint statues.",
+    "image": "/images/Charles%20Bridge.jpg"
+  },
+  {
+    "id": 28,
+    "name": "Khaju Bridge",
+    "location": "Isfahan, Iran",
+    "type": "Arch & Dam",
+    "category": "Historic",
+    "description": "Built by Shah Abbas II, serving as both a multi-arched bridge and a weir dam across the Zayandeh River.",
+    "image": "/images/Khaju%20Bridge.jpg"
+  },
+  {
+    "id": 29,
+    "name": "Ponte Vecchio",
+    "location": "Florence, Italy",
+    "type": "Segmental Arch",
+    "category": "Historic",
+    "description": "Medieval stone closed-spandrel arch bridge famous for shops built along its deck, currently occupied by jewelers.",
+    "image": "/images/Ponte%20Vecchio.jpg"
+  },
+  {
+    "id": 30,
+    "name": "Chengyang Bridge",
+    "location": "Sanjiang, China",
+    "type": "Wind & Rain Bridge",
+    "category": "Historic",
+    "description": "Traditional Dong ethnic wooden bridge constructed with covered pavilions and stone piers without using nails.",
+    "image": "/images/Chengyang%20Bridge.jpg"
+  },
+  {
+    "id": 31,
+    "name": "Bandra-Worli Sea Link",
+    "location": "Mumbai, India",
+    "type": "Cable-stayed",
+    "category": "Modern",
+    "description": "An eight-lane modern ocean viaduct engineered to bypass congested land routes across Mahim Bay.",
+    "image": "/images/Bandra-Worli%20Sea%20Link.jpg"
+  },
+  {
+    "id": 32,
+    "name": "Sheikh Zayed Bridge",
+    "location": "Abu Dhabi, UAE",
+    "type": "Cantilever Arch",
+    "category": "Modern",
+    "description": "Designed by Zaha Hadid, featuring sinusoidal dynamic steel arch ribs reminiscent of desert sand dunes.",
+    "image": "/images/Sheikh%20Zayed%20Bridge.jpg"
+  },
+  {
+    "id": 33,
+    "name": "Samuel Beckett Bridge",
+    "location": "Dublin, Ireland",
+    "type": "Cable-stayed Swing",
+    "category": "Modern",
+    "description": "Designed to resemble a flip-turned harp lying on its side, rotating 90 degrees to allow river boats to pass.",
+    "image": "/images/Samuel%20Beckett%20Bridge.jpg"
+  },
+  {
+    "id": 34,
+    "name": "Puente de la Mujer",
+    "location": "Buenos Aires, Argentina",
+    "type": "Cantilever Cable-stayed",
+    "category": "Modern",
+    "description": "Modern rotating footbridge featuring a sharp forward-leaning pylon representing tango dancers.",
+    "image": "/images/Puente%20de%20la%20Mujer.jpg"
+  },
+  {
+    "id": 35,
+    "name": "Lupu Bridge",
+    "location": "Shanghai, China",
+    "type": "Through Arch",
+    "category": "Modern",
+    "description": "A massive modern tied-arch structure spanning the Huangpu River with high observation decks.",
+    "image": "/images/Ponte%20Dom%20Lu%C3%ADs%20I.jpg"
+  },
+  {
+    "id": 36,
+    "name": "Danjiang Bridge",
+    "location": "New Taipei, Taiwan",
+    "type": "Single-tower Cable-stayed",
+    "category": "Modern",
+    "description": "Designed by Zaha Hadid Architects to minimize ecological riverbed impact using an asymmetrical single pylon.",
+    "image": "/images/Danjiang%20Bridge.jpg"
+  }
+]
