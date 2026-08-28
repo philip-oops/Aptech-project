@@ -1,95 +1,74 @@
+// Header.jsx
 import { useState } from 'react';
 
-const categories = ['Iconic', 'Modern', 'Suspension', 'Historic', 'Cable-stayed', 'Pedestrian'];
+export default function Header({ user, onOpenAuth, onLogout }) {
+  // Local state to toggle the expanded name tag
+  const [isExpanded, setIsExpanded] = useState(false);
 
-export default function Header({ activeCategory, setActiveCategory, isGlobalTour }) {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  // Extract user identifier safely
+  const displayName =
+    user?.name ||
+    user?.username ||
+    user?.email?.split('@')[0] ||
+    (typeof user === 'string' ? user : '');
 
-  const handleCategoryClick = (cat) => {
-    setActiveCategory(cat);
-    setIsMobileMenuOpen(false);
-    const gridElement = document.getElementById('bridge-grid');
-    if (gridElement) {
-      gridElement.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+  const initialLetter = displayName.trim().charAt(0).toUpperCase() || '?';
 
   return (
-    <header className="absolute top-0 left-0 w-full z-40 px-6 py-6 bg-transparent text-white">
-      <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
-        
-        {/* Logo */}
-        <button 
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="flex items-center gap-2 text-xl font-extrabold tracking-wider shrink-0 cursor-pointer"
-        >
-          <span className="text-2xl">🌉</span> BRIDGIFY
-        </button>
-
-        {/* Hide all category options if on Global Tour */}
-        {isGlobalTour ? (
-          <div className="flex items-center gap-2 bg-blue-500/10 border border-blue-500/20 px-3.5 py-1.5 rounded-full backdrop-blur-md">
-            <span className="w-2 h-2 rounded-full bg-blue-400 animate-pulse" />
-            <span className="text-xs font-semibold text-blue-300">Global Tour Active</span>
-          </div>
-        ) : (
-          <>
-            {/* Desktop Category Nav Links */}
-            <nav className="hidden md:flex flex-wrap justify-center items-center gap-2 md:gap-3 text-xs font-medium">
-              {categories.map((cat) => (
-                <button
-                  key={cat}
-                  onClick={() => handleCategoryClick(cat)}
-                  className={`px-4 py-1.5 rounded-full transition cursor-pointer backdrop-blur-md ${
-                    activeCategory === cat
-                      ? 'bg-blue-600 text-white font-semibold shadow-lg shadow-blue-500/30'
-                      : 'bg-white/10 text-slate-200 hover:bg-white/20 hover:text-white border border-white/10'
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
-            </nav>
-
-            {/* Mobile Hamburger Button */}
-            <button
-              className="md:hidden p-2 text-slate-200 hover:text-white transition cursor-pointer"
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              aria-label="Toggle Menu"
-            >
-              {isMobileMenuOpen ? (
-                <svg className="w-7 h-7" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              ) : (
-                <svg className="w-7 h-7" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16m-7 6h7" />
-                </svg>
-              )}
-            </button>
-          </>
-        )}
-
+    <header className="absolute top-0 left-0 right-0 z-40 bg-linear-to-b from-slate-950/80 via-slate-950/40 to-transparent border-white/10 px-6 py-4 flex items-center justify-between">
+      <div className="flex items-center gap-2 font-extrabold text-white text-xl tracking-wider cursor-pointer">
+        <span>🌉</span> BRIDGIFY
       </div>
 
-      {/* Mobile Glassmorphism Menu Dropdown */}
-      {!isGlobalTour && isMobileMenuOpen && (
-        <div className="md:hidden mt-4 bg-slate-950/90 border border-white/10 rounded-2xl p-4 flex flex-col gap-2 backdrop-blur-xl shadow-2xl animate-slide-in-right">
-          {categories.map((cat) => (
+      <div className="flex items-center gap-3">
+        {user ? (
+          <div className="flex items-center gap-2 bg-white/5 border border-white/10 p-1.5 rounded-full backdrop-blur-md transition-all duration-300">
+            {/* Clickable Avatar Badge */}
             <button
-              key={cat}
-              onClick={() => handleCategoryClick(cat)}
-              className={`w-full text-left px-4 py-2.5 rounded-xl text-xs font-medium transition ${
-                activeCategory === cat
-                  ? 'bg-blue-600 text-white font-semibold'
-                  : 'bg-white/5 text-slate-200 hover:bg-white/10'
+              onClick={() => setIsExpanded(!isExpanded)}
+              title="Click to toggle name"
+              className="w-8 h-8 rounded-full bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs flex items-center justify-center uppercase shadow-md transition active:scale-90 cursor-pointer shrink-0"
+            >
+              {initialLetter}
+            </button>
+
+            {/* Expandable Name Tag Container */}
+            <div
+              className={`flex items-center overflow-hidden transition-all duration-300 ease-in-out ${
+                isExpanded ? 'max-w-48 opacity-100 pr-1' : 'max-w-0 opacity-0'
               }`}
             >
-              {cat}
+              <span className="text-xs font-semibold text-slate-200 whitespace-nowrap px-1">
+                {displayName}
+              </span>
+            </div>
+
+            {/* Logout Button */}
+            <button
+              onClick={onLogout}
+              className="text-xs font-semibold text-white bg-red-600/80 hover:bg-red-500 border border-red-500/30 px-3.5 py-1.5 rounded-full transition active:scale-95 cursor-pointer"
+            >
+              Logout
             </button>
-          ))}
-        </div>
-      )}
+          </div>
+        ) : (
+          <div className="flex items-center gap-2.5">
+            <button
+              onClick={() => onOpenAuth('login')}
+              className="bg-white/10 hover:bg-[#fdfbf7] text-white hover:text-slate-900 border border-white/20 text-xs font-semibold px-4 py-2 rounded-xl backdrop-blur-md transition-all duration-300 ease-out active:scale-90 cursor-pointer shadow-lg"
+            >
+              Log In
+            </button>
+
+            <button
+              onClick={() => onOpenAuth('signup')}
+              className="bg-white/15 hover:bg-[#fdfbf7] text-white hover:text-slate-900 border border-white/30 text-xs font-bold px-4 py-2 rounded-xl backdrop-blur-md transition-all duration-300 ease-out active:scale-90 cursor-pointer shadow-lg"
+            >
+              Sign Up
+            </button>
+          </div>
+        )}
+      </div>
     </header>
   );
 }

@@ -1,3 +1,4 @@
+// App.jsx
 import { useState, useEffect } from 'react';
 import Header from './components/Header';
 import HeroCarousel from './components/HeroCarousel';
@@ -6,6 +7,7 @@ import FeaturedBridge from './components/FeaturedBridge';
 import EngineeringInsights from './components/EngineeringInsights';
 import StatsBanner from './components/StatsBanner';
 import Footer from './components/Footer';
+import AuthModal from './components/AuthModal';
 
 import { carouselImages } from './data/carouselData';
 import initialBridges from './data/bridges.json';
@@ -15,13 +17,16 @@ export default function App() {
   const [activeCategory, setActiveCategory] = useState('Iconic');
   const [isGlobalTour, setIsGlobalTour] = useState(false);
 
-  // CRUD State: Initialize from localStorage or fallback to json data
+  // Auth State
+  const [user, setUser] = useState(null);
+  const [isAuthOpen, setIsAuthOpen] = useState(false);
+  const [authMode, setAuthMode] = useState('login');
+
   const [bridges, setBridges] = useState(() => {
     const saved = localStorage.getItem('bridgify_bridges');
     return saved ? JSON.parse(saved) : initialBridges;
   });
 
-  // Sync state changes to localStorage
   useEffect(() => {
     localStorage.setItem('bridgify_bridges', JSON.stringify(bridges));
   }, [bridges]);
@@ -33,39 +38,57 @@ export default function App() {
     return () => clearInterval(timer);
   }, []);
 
-  // CRUD Handler Functions
+  const handleOpenAuth = (mode = 'login') => {
+    setAuthMode(mode);
+    setIsAuthOpen(true);
+  };
+
+  const handleLoginSuccess = (userData) => {
+    setUser(userData);
+    setIsGlobalTour(true); // Redirect directly off landing page onto Global Tour
+  };
+
+  const handleLogout = () => {
+    setUser(null);
+    setIsGlobalTour(false);
+  };
+
+  const handleGlobalTourRequest = () => {
+    if (!user) {
+      handleOpenAuth('login');
+    } else {
+      setIsGlobalTour(true);
+    }
+  };
+
   const handleAddBridge = (newBridge) => {
+    if (!user) return handleOpenAuth('login');
     const bridgeWithId = { ...newBridge, id: Date.now().toString() };
     setBridges((prev) => [bridgeWithId, ...prev]);
   };
 
   const handleUpdateBridge = (updatedBridge) => {
+    if (!user) return handleOpenAuth('login');
     setBridges((prev) =>
       prev.map((b) => (b.id === updatedBridge.id ? updatedBridge : b))
     );
   };
 
   const handleDeleteBridge = (id) => {
+    if (!user) return handleOpenAuth('login');
     setBridges((prev) => prev.filter((b) => b.id !== id));
   };
 
-  // Filter bridges based on mode
   const filteredBridges = isGlobalTour
     ? bridges
     : bridges.filter((b) => b.category === activeCategory);
 
   return (
     <div className="min-h-screen bg-slate-950 text-white font-sans flex flex-col justify-between relative overflow-x-hidden">
-      
       <Header
-        activeCategory={activeCategory}
-        setActiveCategory={setActiveCategory}
-        isGlobalTour={isGlobalTour}
-        resetHome={() => {
-          setIsGlobalTour(false);
-          setActiveCategory('Iconic');
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }}
+        user={user}
+        onOpenAuth={handleOpenAuth}
+        onLogout={handleLogout}
       />
 
       <main id="hero">
@@ -74,10 +97,7 @@ export default function App() {
             carouselImages={carouselImages}
             currentSlide={currentSlide}
             setCurrentSlide={setCurrentSlide}
-            onExploreClick={() => {
-              setIsGlobalTour(true);
-              document.getElementById('bridge-grid')?.scrollIntoView({ behavior: 'smooth' });
-            }}
+            onExploreClick={handleGlobalTourRequest}
           />
         )}
 
@@ -91,7 +111,7 @@ export default function App() {
             </div>
             <button
               onClick={() => setIsGlobalTour(false)}
-              className="bg-white/10 hover:bg-white/20 text-white text-xs px-4 py-2 rounded-full border border-white/10 backdrop-blur-md transition cursor-pointer"
+              className="bg-white/10 hover:bg-[#fdfbf7] hover:text-slate-900 text-white text-xs px-4 py-2 rounded-xl border border-white/20 backdrop-blur-md transition-all duration-300 active:scale-90 cursor-pointer"
             >
               ← Back to Categories
             </button>
@@ -99,6 +119,7 @@ export default function App() {
         )}
 
         <BridgeGrid
+          user={user}
           bridges={filteredBridges}
           activeCategory={isGlobalTour ? 'Tour Around The World' : activeCategory}
           setActiveCategory={(cat) => {
@@ -108,6 +129,8 @@ export default function App() {
           onAddBridge={handleAddBridge}
           onUpdateBridge={handleUpdateBridge}
           onDeleteBridge={handleDeleteBridge}
+          onRequireAuth={() => handleOpenAuth('login')}
+          isGlobalTour={isGlobalTour}
         />
 
         {!isGlobalTour && (
@@ -120,6 +143,13 @@ export default function App() {
       </main>
 
       <Footer />
+
+      <AuthModal
+        isOpen={isAuthOpen}
+        initialMode={authMode}
+        onClose={() => setIsAuthOpen(false)}
+        onLogin={handleLoginSuccess}
+      />
     </div>
   );
 }

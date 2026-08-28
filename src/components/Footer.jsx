@@ -88,7 +88,7 @@ export default function Footer() {
                   : 'bg-blue-600 hover:bg-blue-500 text-white'
               }`}
             >
-              {isSubscribed ? 'Subscribed ✓' : 'Join'}
+              {isSubscribed ? 'Subscribed' : 'Join'}
             </button>
           </form>
         </div>
